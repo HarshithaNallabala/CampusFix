@@ -11,15 +11,18 @@ const complaintRoutes = require("./routes/complaintRoutes");
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+  })
+);
 app.use(express.json());
 
 // Home route
 app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "CampusFix API is running successfully!",
-        database: "Connected"
-    });
+  res.status(200).json({
+    message: "CampusFix API is running successfully!",
+  });
 });
 
 // Authentication routes
